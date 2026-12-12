@@ -35,6 +35,11 @@ internal static partial class Program
         var list = Field<ListBox>(form, "_lstNotlar");
         var search = Field<TextBox>(form, "_txtArama");
         var state = Field<ToolStripStatusLabel>(form, "_lblDurum");
+        var menu = Field<MenuStrip>(form, "_menu");
+        var statusBar = Field<StatusStrip>(form, "_statusStrip");
+        var split = form.Controls.OfType<TableLayoutPanel>().Single().Controls.OfType<SplitContainer>().Single();
+        Check(menu.Bottom <= split.Top && statusBar.Top >= split.Bottom && body.Width > list.Width,
+            "Menü ve durum çubuğu görünür, düzenleyici not listesinden geniş.");
         title.Text = "Algoritma notları";
         body.Text = "Diziler ve döngüler için kısa alıştırmalar.";
         Call(form, "NotuKaydet", false);
