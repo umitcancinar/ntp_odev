@@ -67,14 +67,13 @@ dotnet run --project tests/ChatApp.Tests/ChatApp.Tests.csproj -c Release
 
 Test koşucusu başarısızlıkta sıfırdan farklı çıkış kodu döndürür. 12 senaryo; iki gerçek istemci, Türkçe/emoji, zaman damgası, liste ve ayrılma, sunucu yeniden başlatma, reddedilen bağlantı, girdi doğrulama, bozuk/aşırı uzun protokol, eşzamanlı mesajlar, yarım satırda kapanış ve yoğun akışta katılmayı ve okumayan sunucuda gönderme zaman aşımını kapsar. Portlar işletim sisteminden dinamik alınır.
 
-3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **12/12 başarılı**. Testlerde gerçek localhost TCP bağlantıları kullanıldı. İki form ile görsel mesajlaşma ve ekran görüntüsü kontrolü bekliyor.
+3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **12/12 başarılı**. Testlerde gerçek localhost TCP bağlantıları kullanıldı. 12 Aralık 2026 Windows x64 çalıştırmasında iki form loopback TCP üzerinden bağlandı ve karşılıklı mesaj gönderdi. Türkçe karakterler ve emoji alıcıda göründü. Sunucu durunca istemcinin gönderme düğmesi kapandı. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144283)
 
-## Ekran görüntüleri — Windows aşamasında eklenecek
+## Ekran görüntüleri
 
-![Yerel sunucu açık, henüz istemci bağlı değil](docs/screenshots/01-sunucu-acik.png)
-![Bir istemci localhost sunucusuna bağlı](docs/screenshots/02-tek-istemci-bagli.png)
+![İki istemci bağlıyken sunucu listesi ve mesajlar](docs/screenshots/01-sunucu-iki-istemci.png)
 
-İki gerçek görüntü eklendi. İki kullanıcıyla mesajlaşma ve sunucu listesini gösteren teslim senaryosu ayrıca [ekran görüntüsü yönergesinde](docs/screenshots/README.md) açıklanıyor.
+![İstemci penceresinde karşılıklı mesajlaşma](docs/screenshots/02-iki-istemci-mesajlasma.png)
 
 ## Sınırlamalar ve geliştirme notları
 

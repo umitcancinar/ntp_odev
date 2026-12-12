@@ -1,6 +1,6 @@
 # Windows Ekran Görüntüsü Yönergesi
 
-Föy gereğince README dosyasında en az 2 gerçek uygulama ekran görüntüsü bulunmalıdır. Windows ortamında uygulamayı çalıştırdıktan sonra aşağıdaki adımları uygulayınız:
+12 Aralık 2026 Windows x64 ekranları ana README’ye eklendi. Aşağıdaki adımlarla çekimler yeniden alınabilir. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953431168)
 
 1. **Birinci Ekran Görüntüsü (`01-not-listesi-ve-duzenleme.png`):**
    - Uygulamayı açın. Birkaç örnek not ekleyin (ör. Ders notu, Kişisel not).

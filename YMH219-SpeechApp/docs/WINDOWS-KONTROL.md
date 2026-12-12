@@ -1,6 +1,6 @@
 # Windows doğrulama ve teslim listesi
 
-**Durum:** Bu listedeki gerçek cihaz denemeleri henüz yapılmadı. İşaretleri Windows'ta sonucu görerek doldurun. Derleme ve çekirdek test sonucu cihaz testi yerine geçmez.
+12 Aralık 2026 Windows doğrulamasında okuma, duraklatma, devam etme ve durdurma düğmeleri çalıştı. en-US SAPI tanıyıcısı üretilen WAV girdisini ‘Windows speech test’ olarak çözdü. Bu çalıştırmada fiziksel mikrofon kullanılmadı. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144289) Release derlemesi ve 17 çekirdek testi de geçti.
 
 ## Hazırlık
 

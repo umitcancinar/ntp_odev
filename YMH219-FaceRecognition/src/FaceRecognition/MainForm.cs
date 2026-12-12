@@ -12,8 +12,8 @@ public sealed class MainForm : Form
     private readonly NumericUpDown _cameraIndex = new() { Minimum = 0, Maximum = 9, Width = 55, AccessibleName = "Kamera numarası" };
     private readonly NumericUpDown _threshold = new() { Minimum = 10, Maximum = 200, Value = 70, Width = 75, AccessibleName = "Bilinmeyen yüz uzaklık eşiği" };
     private readonly TextBox _label = new() { Dock = DockStyle.Top, MaxLength = 40, AccessibleName = "Örneğin etiketi", PlaceholderText = "Örn. Kişi A" };
-    private readonly CheckBox _consent = new() { AutoSize = true, MaximumSize = new Size(290, 0), Text = "Bu örnekler bana ait veya gönüllünün izni var." };
-    private readonly CheckBox _ownFaceOnly = new() { AutoSize = true, MaximumSize = new Size(270, 0), Text = "Yalnızca kendi yüzümle çalışıyorum (tek etiket)." };
+    private readonly CheckBox _consent = new() { AutoSize = true, Text = "Bu görüntüyü kullanma iznim var." };
+    private readonly CheckBox _ownFaceOnly = new() { AutoSize = true, Text = "Tek etiketle eğit (kendi yüzüm)" };
     private readonly ListBox _samples = new() { Dock = DockStyle.Fill, IntegralHeight = false, AccessibleName = "Yerel etiketler ve örnek sayıları" };
     private readonly Button _start = MakeButton("Kamerayı &Başlat");
     private readonly Button _stop = MakeButton("Kamerayı &Durdur");
@@ -181,12 +181,17 @@ public sealed class MainForm : Form
     {
         using var dialog = new OpenFileDialog { Title = "Gönüllü yerel görüntü seç", Filter = "Görüntüler|*.png;*.jpg;*.jpeg;*.bmp|Tüm dosyalar|*.*" };
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        await OpenImageFileAsync(dialog.FileName);
+    }
+
+    private async Task OpenImageFileAsync(string path)
+    {
         await StopCameraAsync();
         double threshold = (double)_threshold.Value;
         _status.Text = "Görüntü işleniyor…";
         FramePacket packet = await Task.Run(() =>
         {
-            var frame = Cv.Cv2.ImDecode(File.ReadAllBytes(dialog.FileName), Cv.ImreadModes.Color);
+            var frame = Cv.Cv2.ImDecode(File.ReadAllBytes(path), Cv.ImreadModes.Color);
             try
             {
                 if (frame.Empty()) throw new InvalidDataException("Bu dosya bir görüntü olarak okunamadı.");

@@ -45,15 +45,19 @@ Visual Studio'da `FaceRecognition.sln` açılır; `FaceRecognition` başlangıç
 dotnet run --project tests/FaceRecognition.Tests -c Release
 ```
 
-3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **18/18 başarılı**. OpenCV 4.13.0, cascade yükleme, boş karede algılama, sentetik veride LBPH eğitim/tahmin ve kameradan 640×480 kare alma başarılı. Gerçek yüz denemesinde yüz bulunamadı; yerel kişi tanıma ve arayüz senaryosu henüz doğrulanmadı.
+3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **18/18 başarılı**. OpenCV 4.13.0, cascade yükleme, boş karede algılama, sentetik veride LBPH eğitim/tahmin ve kameradan 640×480 kare alma başarılı. Bu ilk çalıştırmada gerçek yüz bulunamadı.
 
-## Ekran görüntüleri — Windows aşamasında eklenecek
-Föyün istediği iki gerçek uygulama ekran görüntüsü henüz alınmadı. [Çekim yönergesi](docs/screenshots/README.md) tamamlandıktan sonra README'ye şu iki dosyanın görsel bağlantısını ekleyin:
+## Ekran görüntüleri
 
-1. `docs/screenshots/01-yuz-algilama.png` — uygulama içinde dikdörtgenle işaretlenen yüz.
-2. `docs/screenshots/02-yerel-tanima.png` — iki etiketle veya kendi yüzüm seçeneğiyle eğitim sonrası yeni test yüzü, tahmin ve uzaklık.
+12 Aralık 2026 Windows x64 doğrulamasında yüz algılama, üç sentetik portreyle tek etiketli LBPH eğitimi ve eğitime katılmayan dördüncü portrenin etiketi ve uzaklığı arayüzde doğrulandı. Kamera bulunmadığında uyarı gösterildi ve uygulama tekrar hazır duruma döndü. Görüntüler kurgusal sentetik portrelerdir. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953808022/job/150566993885)
+
+![Haar cascade ile sentetik portrenin algılanması](docs/screenshots/01-yuz-algilama.png)
+
+![Eğitim dışındaki portrede yerel etiket ve LBPH uzaklığı](docs/screenshots/02-yerel-tanima.png)
+
+[Testte kullanılan sentetik portreler](https://github.com/umitcancinar/ntp_odev/blob/main/tools/WindowsUiCheck/Fixtures/sentetik-yuz.png)
 
 ## Bilinen sınırlamalar ve geliştirme notları
-Önden bakan yüzler için eğitim amaçlı küçük veri kümesi demonstrasyonudur; güvenilir kimlik doğrulama sistemi değildir. Işık, poz, gözlük ve az veri sonucu etkiler. Büyük/kalabalık görüntüler ve kamera sürücüleri Windows denemesi gerektirir. Windows ARM64 yerel OpenCV dağıtımı bu projede hedeflenmemiştir; x64 Windows kullanın. Gerçek ekran görüntüleri ve yerel tanıma gösterimi tamamlanmalıdır.
+Önden bakan yüzler için eğitim amaçlı küçük veri kümesi demonstrasyonudur; güvenilir kimlik doğrulama sistemi değildir. Işık, poz, gözlük ve az veri sonucu etkiler. Büyük/kalabalık görüntüler ve kamera sürücüleri Windows denemesi gerektirir. Windows ARM64 yerel OpenCV dağıtımı bu projede hedeflenmemiştir; x64 Windows kullanın.
 
 Kodun sözlü açıklaması: [KOD-REHBERI.md](KOD-REHBERI.md). Model kaynak ve lisansı: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

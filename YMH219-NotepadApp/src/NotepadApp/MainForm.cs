@@ -80,18 +80,20 @@ public sealed class MainForm : Form
 
         _menu.Items.AddRange([menuDosya, menuDuzen, menuHakkinda]);
         MainMenuStrip = _menu;
-        Controls.Add(_menu);
 
         // Durum Çubuğu
         _statusStrip.Items.AddRange([_lblDurum, _lblSayac]);
-        Controls.Add(_statusStrip);
 
         // Ana Bölücü Panel
         var split = new SplitContainer
         {
             Dock = DockStyle.Fill,
-            SplitterDistance = 320,
-            SplitterWidth = 6
+            Size = ClientSize,
+            FixedPanel = FixedPanel.Panel1,
+            SplitterWidth = 6,
+            Panel1MinSize = 285,
+            Panel2MinSize = 350,
+            SplitterDistance = 320
         };
 
         // Sol Panel: Arama, Kategori Filtresi, Liste, Butonlar
@@ -100,8 +102,6 @@ public sealed class MainForm : Form
         _cmbKategoriFiltre.Items.AddRange(Kategori.FiltreKategorileri);
         _cmbKategoriFiltre.SelectedIndex = 0;
 
-        solUstPanel.Controls.Add(_lstNotlar); // yer tutucu sıra
-        solUstPanel.Controls.Clear();
         solUstPanel.Controls.Add(_cmbKategoriFiltre);
         solUstPanel.Controls.Add(new Label { Dock = DockStyle.Top, Height = 4 });
         solUstPanel.Controls.Add(_txtArama);
@@ -129,7 +129,18 @@ public sealed class MainForm : Form
         sagPanel.Controls.Add(sagUstPanel);
         split.Panel2.Controls.Add(sagPanel);
 
-        Controls.Add(split);
+        var yerlesim = new TableLayoutPanel
+        {
+            ColumnCount = 1, RowCount = 3, Dock = DockStyle.Fill, Margin = Padding.Empty
+        };
+        yerlesim.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+        yerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        yerlesim.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        yerlesim.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        yerlesim.Controls.Add(_menu, 0, 0);
+        yerlesim.Controls.Add(split, 0, 1);
+        yerlesim.Controls.Add(_statusStrip, 0, 2);
+        Controls.Add(yerlesim);
     }
 
     private void OlaylariBagla()
@@ -368,10 +379,23 @@ public sealed class MainForm : Form
 
         if (sfd.ShowDialog() == DialogResult.OK)
         {
-            NotDepolamaServisi.DisaAktarTxt(_seciliNot, sfd.FileName);
-            _lblDurum.Text = $"TXT olarak dışa aktarıldı: {Path.GetFileName(sfd.FileName)}";
-            MessageBox.Show("Not başarıyla TXT olarak kaydedildi.", "Dışa Aktarma Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                SeciliNotuTxtDosyasinaAktar(_seciliNot, sfd.FileName);
+                MessageBox.Show("Not başarıyla TXT olarak kaydedildi.", "Dışa Aktarma Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _lblDurum.Text = "Not dışa aktarılamadı.";
+                MessageBox.Show("Dosya kaydedilemedi. Yazma izniniz olan bir konum seçin.", "Dışa Aktarma Hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
+    }
+
+    private void SeciliNotuTxtDosyasinaAktar(Not not, string yol)
+    {
+        NotDepolamaServisi.DisaAktarTxt(not, yol);
+        _lblDurum.Text = $"TXT olarak dışa aktarıldı: {Path.GetFileName(yol)}";
     }
 
     private void TumunuTxtAktar()

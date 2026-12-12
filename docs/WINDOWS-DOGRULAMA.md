@@ -1,4 +1,22 @@
-# Windows doğrulaması — 3 Kasım 2026
+# Windows doğrulaması
+
+## 12 Aralık 2026 arayüz doğrulaması
+
+GitHub Actions Windows x64 ortamında uygulama formları açıldı ve ekran görüntüleri doğrudan pencerelerden alındı. [Çalıştırma ve proje günlükleri](https://github.com/umitcancinar/ntp_odev/actions/runs/48953808022)
+
+| Proje | Senaryolar |
+| --- | --- |
+| ImageClassifier | MobileNetV2 eğitimi, modelin yeniden yüklenmesi ve bir doğrulama görüntüsünde sınıf tahmini |
+| NotepadApp | Menü ve bölme yerleşimi, JSON kaydı, arama ve TXT dışa aktarma |
+| FaceRecognition | Sentetik portrede algılama, LBPH eğitimi, ayrılmış portrede tahmin ve kamera yokken uyarı |
+| ChatApp | İki Windows formunda TCP bağlantısı, çift yönlü mesaj ve sunucu kapanışı |
+| SpeechApp | SAPI okuma, duraklatma, devam etme, durdurma ve oluşturulan WAV girdisinin en-US tanıyıcıyla çözümlenmesi |
+| KeyEventLogger | Odaklı formda yerel klavye olayları ve odak kaybında otomatik durma |
+| FlappyBird | Başlatma, duraklatma, çarpışma ve yeniden başlatma |
+
+Arayüzler 96 DPI’da çalıştırıldı. Yüz uygulamasının kamera uyarısı denendi. Fiziksel kameradan video ve fiziksel mikrofondan dikte bu çalıştırmada denenmedi.
+
+## 3 Kasım 2026 cihaz ve derleme doğrulaması
 
 Windows x64, .NET SDK 10.0.403 ve Windows Desktop Runtime 10.0.14 kullanıldı. Visual C++ x64 14.51 çalışma zamanı mevcut.
 

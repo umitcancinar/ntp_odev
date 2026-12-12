@@ -1,5 +1,7 @@
 # Geliştirme doğrulama kaydı
 
+12 Aralık 2026 Windows x64 çalıştırmasında iki form loopback TCP üzerinden bağlandı ve karşılıklı mesaj gönderdi. Türkçe karakterler ve emoji alıcıda göründü. Sunucu durunca istemcinin gönderme düğmesi kapandı. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144283)
+
 Tarih: 3 Kasım 2026. Ortam: macOS; .NET 10 SDK ile Windows hedefli çapraz derleme.
 
 ## Gerçek sonuçlar

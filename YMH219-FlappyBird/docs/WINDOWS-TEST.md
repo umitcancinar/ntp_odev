@@ -1,6 +1,6 @@
 # Windows çalıştırma kontrol listesi
 
-Durum: **Henüz Windows'ta uygulanmadı.** Kontrolü yapan kişi, tarih ve Windows sürümünü sonunda doldurun.
+12 Aralık 2026 Windows x64 doğrulamasında Boşluk ile başlatma, P ile duraklatma, devam etme, çarpışma ekranı ve R ile skor sıfırlama form üzerinde geçti. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144297) Release derlemesi ve 13 çekirdek testi de geçti.
 
 - [ ] .NET 10 SDK / Windows Desktop altyapısı kurulu; `dotnet --info` ile kontrol edildi.
 - [ ] `dotnet build FlappyBird.sln -c Release` hatasız; `dotnet run --project tests/FlappyBird.Tests -c Release` 13/13 başarılı.

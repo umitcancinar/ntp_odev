@@ -50,9 +50,11 @@ dotnet run --project tests/KeyEventLogger.Tests -c Release
 
 Çerçevesiz konsol çalıştırıcısı **10 davranış testi** içerir: durdurulmuş kayıt, üç olay türü, başlat/durdur/temizle, parola alanı engeli, Türkçe UTF-8 dışa aktarımı, gerçek dosya hatası, kontrol karakterlerinin tek satır gösterimi, kayıt sınırı ve boş olay bilgisi.
 
-3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **10/10 başarılı**. Pencere açılışı yapıldı; klavye, odak, DPI ve ekran görüntüsü senaryolarının etkileşimli kontrolü bekliyor.
+3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **10/10 başarılı**. 12 Aralık 2026 Windows x64 doğrulamasında odaklı formdaki KeyDown, KeyPress ve KeyUp olayları işlendi. Başka pencere odaklandığında kayıt otomatik durdu ve odak dışındaki deneme olayı listeye eklenmedi. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144347)
 
 ## Ekran görüntüleri
+
+Windows odak kontrolünün ek görüntüleri. [Formdaki üç tuş olayı](docs/screenshots/03-form-ici-tus-olaylari.png) · [Odak kaybında durduruldu](docs/screenshots/04-odak-kaybi.png)
 
 ![Form odaktayken açık klavye kaydı ve olay listesi](docs/screenshots/01-kayit-acik.png)
 ![Dolu olay listesiyle devam eden kayıt](docs/screenshots/02-kayit-acik-dolu.png)
@@ -63,4 +65,4 @@ dotnet run --project tests/KeyEventLogger.Tests -c Release
 
 `src/KeyEventLogger`: form ve giriş noktası. `src/KeyEventLogger.Core`: `LogSession`, `KeyLogEntry`, olay türü. `tests/KeyEventLogger.Tests`: gerçek davranış testleri. [Sözlü kod rehberi](KOD-REHBERI.md), [geliştirme kaydı](docs/GELISTIRME.md).
 
-Bazı gezinme/kısayol tuşları odaktaki Windows kontrolü tarafından işlenebilir; KeyPress her fiziksel tuş için üretilmez. Uzun basış tekrarlanan KeyDown/KeyPress olayları üretir; bunlar bu ödevde olay olarak gösterilir. IME ve birleşik karakterlerin olay dizisi klavye düzenine göre değişebilir. Windows DPI, sekme sırası ve dosya izinleri kontrolü bekliyor. Beş ayrı teslim deposuna aktarım daha sonra yapılacak.
+Bazı gezinme/kısayol tuşları odaktaki Windows kontrolü tarafından işlenebilir; KeyPress her fiziksel tuş için üretilmez. Uzun basış tekrarlanan KeyDown/KeyPress olayları üretir; bunlar bu ödevde olay olarak gösterilir. IME ve birleşik karakterlerin olay dizisi klavye düzenine göre değişebilir. Yüksek DPI, klavyeyle odak sırası ve dosya seçicisinin izin senaryoları bu çalıştırmada denenmedi.

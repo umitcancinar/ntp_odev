@@ -1,6 +1,6 @@
 # İki gerçek Windows ekran görüntüsü
 
-PNG dosyaları henüz yoktur. Windows'ta uygulamayı çalıştırın; yalnızca kişisel bilgi içermeyen örnek giriş kullanın.
+Windows formunda örnek olaylarla yapılan odak kontrolünün ekranları. [Kayıt açık](03-form-ici-tus-olaylari.png) · [Odak kaybında kayıt durdu](04-odak-kaybi.png)
 
 1. Başlat'a basın; deneme alanına `Merhaba dünya, İğüş 123` yazın. KeyDown, KeyPress, KeyUp satırları ve **KAYIT AÇIK** durumu görünürken gerçek pencereyi Windows Ekran Alıntısı Aracı ile çekin. `01-kayit-acik.png` olarak bu klasöre kaydedin.
 2. Durdur'a basın; Dosyaya Kaydet ile Belgeler klasörüne örnek `.txt` yazın. İletişim kutusu kapandıktan sonra **DURDURULDU**, dolu olay listesi ve başarı metni görünürken çekin. `02-kayit-durdu-kaydedildi.png` olarak kaydedin.

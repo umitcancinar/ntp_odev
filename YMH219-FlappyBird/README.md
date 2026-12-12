@@ -46,17 +46,17 @@ dotnet run --project tests/FlappyBird.Tests -c Release
 
 Çerçevesiz konsol çalıştırıcısı **13 davranış testi** içerir; başarısızlıkta sıfırdan farklı çıkış kodu üretir. Fizik, çarpışma, skorun tek sayılması, engel geri dönüşümü, tuş tekrarı, oyun sonu, sıfırlama ve geçersiz zaman adımı sınanır.
 
-3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **13/13 başarılı**. Pencere açılışı yapıldı; klavye, odak, DPI ve ekran görüntüsü senaryolarının etkileşimli kontrolü bekliyor.
+3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **13/13 başarılı**. 12 Aralık 2026 Windows x64 doğrulamasında Boşluk ile başlatma, P ile duraklatma, devam etme, çarpışma ekranı ve R ile skor sıfırlama form üzerinde geçti. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144297)
 
 ## Ekran görüntüleri
 
 ![Oyun sürerken kuş, borular ve skor 2](docs/screenshots/01-oyun-skor-2.png)
 ![Çarpışma sonrası oyun bitti ve skor](docs/screenshots/02-oyun-skor.png)
 
-İki gerçek uygulama görüntüsü eklendi. [Ekran görüntüsü yönergesindeki](docs/screenshots/README.md) hız ve yeniden başlatma kontrollerini ayrıca tamamlayın.
+Windows çalıştırmasından ek görüntüler. [Duraklatma](docs/screenshots/03-duraklatildi.png) · [Oyun sonu](docs/screenshots/04-oyun-bitti.png)
 
 ## Kod düzeni ve sınırlamalar
 
 `src/FlappyBird`: Form, çizim kontrolü ve giriş noktası. `src/FlappyBird.Core`: Bird, PipePair, GameSession. `tests/FlappyBird.Tests`: Konsol davranış testleri. [Sözlü sınav için kod rehberi](KOD-REHBERI.md), [geliştirme kaydı](docs/GELISTIRME.md).
 
-Çarpışma hesabı kuşun dikdörtgen sınırlarını kullanır; çizilen kuş elipstir. En yüksek skor dosyaya yazılmaz. Fizik sabit dünya koordinatlarında işler; uzun bir arayüz takılmasında zaman adımı 250 ms ile sınırlanır. Windows'ta DPI, odak, tuş olayları ve çizimin akıcılığı kontrol edilmelidir. Beş ayrı teslim deposuna aktarım daha sonra yapılacak.
+Çarpışma hesabı kuşun dikdörtgen sınırlarını kullanır; çizilen kuş elipstir. En yüksek skor dosyaya yazılmaz. Fizik sabit dünya koordinatlarında işler; uzun bir arayüz takılmasında zaman adımı 250 ms ile sınırlanır. Windows arayüz doğrulaması varsayılan 96 DPI’da yapıldı. Yüksek DPI ve yüksek karşıtlık ayarları bu çalıştırmada denenmedi.

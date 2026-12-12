@@ -1,6 +1,6 @@
 # İki gerçek Windows ekran görüntüsü
 
-Bu klasörde henüz PNG yoktur. Ekran görüntüleri Windows'ta çalışan gerçek uygulamadan alınacaktır.
+Windows çalıştırmasından alınan görüntüler ana README’de. [Duraklatıldı](03-duraklatildi.png) · [Oyun bitti](04-oyun-bitti.png)
 
 1. `dotnet run --project src/FlappyBird -c Release` ile açın. Yeni Oyun'a basıp en az bir engel geçin. Kuş, iki engel çifti ve skor görünürken Windows Ekran Alıntısı Aracı ile uygulama penceresini çekin. `01-oyun-skor.png` olarak bu klasöre kaydedin.
 2. Kuşu bilerek bir boruya veya zemine çarptırın. Oyun bitti, skor ve Yeni Oyun görünürken çekin. `02-oyun-bitti.png` olarak kaydedin.

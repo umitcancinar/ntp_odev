@@ -1,6 +1,6 @@
 # Gerçek ekran görüntülerini ekleme
 
-Bu klasörde şu an gerçek PNG bulunmuyor. Windows'taki uygulama denemesinden sonra aşağıdaki iki resmi alın. Mockup, yapay görüntü veya başka uygulama ekranı kullanmayın.
+Dikte ekranları ana README’de yer alıyor. [Windows doğrulamasında duraklatılan metin okuma](03-okuma-durumu.png)
 
 1. **`01-metinden-sese.png`**: Formu açın, seçili sesin diline uygun kişisel veri içermeyen bir metin yazın. Ses/hız seçimini ve metni gösterin. Başlat ardından Duraklat seçeneğini kullanarak duraklatılmış gerçek durumu yakalayın. Windows Ekran Alıntısı Aracı (`Win+Shift+S`) ile formu çekip bu adla PNG kaydedin.
 2. **`02-sesten-metne.png`**: Kurulu tanıyıcının dilini seçin; o dilde kişisel veri içermeyen bir cümle söyleyin. Gerçek metin, tanıyıcı dil kodu, son sonuç bilgisi ve “Mikrofon AÇIK” durumu görünürken formu çekin. Ardından Dinlemeyi durdur seçin. Türkçe tanıyıcı yoksa gerçekten desteklenen dil kullanın.

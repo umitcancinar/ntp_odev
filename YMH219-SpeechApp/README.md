@@ -51,14 +51,16 @@ Visual Studio'da `YMH219-SpeechApp.sln` dosyasını açıp `SpeechApp` projesini
 
 ## Doğrulama durumu
 
-3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **17/17 başarılı**. SAPI ses üretimi ve üretilmiş İngilizce WAV girdisinden tanıma başarılı; varsayılan mikrofon girişi açıldı. Türkçe Tolga okuma sesi ve en-US dikte tanıyıcısı bulundu. Gerçek mikrofondan dikte ve düğmelerin etkileşimli kontrolü bekliyor.
+3 Kasım 2026 Windows x64 doğrulaması: .NET SDK 10.0.403 ile Release derlemesi **0 uyarı / 0 hata**, davranış testleri **17/17 başarılı**. SAPI ses üretimi ve üretilmiş İngilizce WAV girdisinden tanıma başarılı; varsayılan mikrofon girişi açıldı. Türkçe Tolga okuma sesi ve en-US dikte tanıyıcısı bulundu. 12 Aralık 2026 Windows doğrulamasında okuma, duraklatma, devam etme ve durdurma düğmeleri çalıştı. en-US SAPI tanıyıcısı üretilen WAV girdisini ‘Windows speech test’ olarak çözdü. Bu çalıştırmada fiziksel mikrofon kullanılmadı. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144289)
 
 ## Ekran görüntüleri
 
 ![Mikrofon diktesinden gelen metin sonucu](docs/screenshots/01-dikte-sonucu.png)
 ![Dikte sonucu ve mikrofon durumu](docs/screenshots/02-dikte-durumu.png)
 
-İki gerçek görüntü eklendi. Metinden sese işleminin çalıştığı görüntü ayrıca [ekran görüntüsü yönergesinde](docs/screenshots/README.md) açıklanıyor. Dikte metninin doğruluğu seçilen motorun diline bağlıdır.
+![Windows SAPI okuma oturumu duraklatıldı](docs/screenshots/03-okuma-durumu.png)
+
+Dikte metninin doğruluğu seçilen motorun diline bağlıdır.
 
 ## Kod düzeni ve açıklama
 

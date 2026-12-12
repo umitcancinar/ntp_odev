@@ -1,6 +1,6 @@
 # Windows çalıştırma kontrol listesi
 
-Durum: **Henüz Windows'ta uygulanmadı.** Sonuçları gerçek bilgisayarda gözlemledikten sonra işaretleyin.
+12 Aralık 2026 Windows x64 doğrulamasında odaklı formdaki KeyDown, KeyPress ve KeyUp olayları işlendi. Başka pencere odaklandığında kayıt otomatik durdu ve odak dışındaki deneme olayı listeye eklenmedi. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953230046/job/150565144347) Release derlemesi ve 10 çekirdek testi de geçti.
 
 - [ ] .NET 10 SDK mevcut; `dotnet build KeyEventLogger.sln -c Release` hatasız.
 - [ ] `dotnet run --project tests/KeyEventLogger.Tests -c Release` 10/10 başarılı.

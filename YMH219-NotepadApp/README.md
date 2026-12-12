@@ -75,7 +75,7 @@ dotnet run --project tests/NotepadApp.Tests -c Release
 
 ## 5. Uygulama Ekran Görüntüleri
 
-*Not: Windows ortamında uygulamayı çalıştırdıktan sonra alınan ekran görüntüleri aşağıdaki alana eklenecektir:*
+12 Aralık 2026 Windows x64 doğrulamasında formda iki not düzenlendi, otomatik JSON kaydı yapıldı ve aramayla bulunan not Türkçe metni korunarak TXT dosyasına aktarıldı. Menü, durum çubuğu ve düzenleyici yerleşimi de Windows üzerinde kontrol edildi. [Windows çalışma kaydı](https://github.com/umitcancinar/ntp_odev/actions/runs/48953431168)
 
 ![Not listesi ve düzenleme](docs/screenshots/01-not-listesi-ve-duzenleme.png)
 ![Arama ve TXT dışa aktarma](docs/screenshots/02-arama-ve-disa-aktarma.png)

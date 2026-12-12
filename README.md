@@ -21,9 +21,11 @@ C#/.NET 10 Windows Forms uygulamalarının kaynak kodları bu toplu çalışma d
 | [YMH219-FaceRecognition](YMH219-FaceRecognition/README.md) | OpenCV algılama ve yerel LBPH tanıma | `src/FaceRecognition` |
 | [YMH219-NotepadApp](YMH219-NotepadApp/README.md) | JSON serileştirme, arama/filtreleme, TXT dışa aktarma | `src/NotepadApp` |
 
+Görüntü sınıflandırma ve çeviri ödevleri bağımsız depolarındadır. [ImageClassifier](https://github.com/umitcancinar/YMH219-ImageClassifier) · [Translator](https://github.com/umitcancinar/YMH219-Translator)
+
 ## Windows'ta hızlı başlangıç
 
-**Hazır Windows x64 EXE paketi ve kaynak yedeği:** [Releases](https://github.com/umitcancinar/ntp_odev/releases/tag/windows-hazirlik-2026-11-03).
+3 Kasım 2026 tarihli Windows x64 EXE paketi ve kaynak yedeği. [Releases](https://github.com/umitcancinar/ntp_odev/releases/tag/windows-hazirlik-2026-11-03)
 
 ZIP'i **tamamen bir klasöre çıkarın**, ZIP içinden çalıştırmayın. `UYGULAMALARI-AC.cmd` dosyasını açın ve uygulama seçin. Menü, `windows-apps` içinde hazırlanmış x64 EXE varsa onu açar; yoksa .NET 10 SDK ile kaynakları derler. Terminal kullanımı:
 
@@ -35,14 +37,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Windows.ps1 -Action Tests
 
 `-Project ChatApp` gibi bir ad ile yalnız bir proje seçilebilir. `-Action NativeCheck` (menüde `N`) OpenCV ve SAPI bileşenlerini donanımı açmadan denetler. Betik yalnız bu işlem için execution policy parametresi kullanır, kalıcı Windows ayarını değiştirmez. Yönetici olarak çalıştırmak gerekmez. İlk NuGet geri yüklemesi internet ister. Hazır self-contained EXE'ler .NET SDK gerektirmez; yüz uygulaması için ayrıca VC++ x64 çalışma zamanı gerekebilir.
 
-Windows üzerinde beş Release derleme (0 uyarı / 0 hata), 70/70 davranış testi, OpenCV, SAPI ve cihaz erişim kontrolleri geçti. Ayrıntılar: [Windows doğrulaması](docs/WINDOWS-DOGRULAMA.md). Etkileşimli arayüz kontrolleri ve gerçek ekran görüntüleri bekliyor.
+12 Aralık 2026 tarihinde yedi bağımsız proje Windows x64 üzerinde Release olarak derlendi ve Windows Forms senaryoları çalıştırıldı. Çekirdek testler 85/85 geçti. Görüntü sınıflandırıcı ayrıca model eğitimi ve doğrulama görüntüsünün tahminini tamamladı. [Windows arayüz çalıştırması](https://github.com/umitcancinar/ntp_odev/actions/runs/48953808022) · [Doğrulama notları](docs/WINDOWS-DOGRULAMA.md)
 
 ## GitHub ve teslim
 
-Bu GitHub reposu beş uygulamayı tek yerde toplar; klonlandığında tek üst Git deposu vardır. Projeler submodule değildir, kaynak kodları doğrudan içerir. Geliştirme commitleri geçmişte korunmuştur. Release içindeki `ntp5-kaynaklar.zip`, önceki beş bağımsız yerel Git deposunun `.git` geçmişlerini de içerir.
+Bu depo altı uygulamanın kaynak kopyalarını doğrudan içerir. 3 Kasım paketindeki `ntp5-kaynaklar.zip`, ilk beş yerel Git deposunun geliştirme geçmişini de içerir.
 
-**Föy son teslimde beş ayrı public repo istiyor.** Bu toplu çalışma deposundan uygulamalar daha sonra ayrı teslim depolarına aktarılabilir.
+Her ek uygulamanın bağımsız GitHub deposu ve README’si bulunur. Windows ekran görüntüleri ilgili proje README’lerinde yer alır.
 
-Öğrenci: **Ümitcan Çinar — 250541009**. Her uygulamadan **iki gerçek ekran görüntüsü** eklenecek. Şu an görüntüler yoktur; çekim senaryoları her deponun `docs/screenshots/README.md` dosyasındadır. Pencere etkileşimleri, gerçek mikrofon diktesi ve yerel yüz eğitimi tamamlanmalı.
+Öğrenci **Ümitcan Çinar — 250541009**.
 
 Classroom'a yalnız GitHub profil bağlantısı; son teslim **30 Kasım 2026, 23:59 (Türkiye saati)**.
