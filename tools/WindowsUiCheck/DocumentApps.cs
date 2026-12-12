@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+
 namespace WindowsUiCheck;
 
 internal static partial class Program
@@ -116,8 +118,22 @@ internal static partial class Program
         Capture(form, output, "02-yerel-tanima.png");
 
         Field<Button>(form, "_start").PerformClick();
+        await WaitUntil(() => status.Text.Contains("Kamera aktif") || status.Text.Contains("Kamera açılamadı"),
+            "Windows kamera durumu bildirildi.", 20);
+        if (status.Text.Contains("Kamera açılamadı"))
+        {
+            IntPtr alert = GetLastActivePopup(form.Handle);
+            Check(alert != form.Handle && alert != IntPtr.Zero, "Kamera hatası ileti kutusunda gösterildi.");
+            Check(PostMessageW(alert, 0x0010, IntPtr.Zero, IntPtr.Zero), "Kamera hata iletisi kapatılabildi.");
+        }
         await WaitUntil(() => Field<Button>(form, "_open").Enabled, "Kamera isteği arayüze döndü.", 20);
-        Check(status.Text.Contains("Kamera aktif") || status.Text.Contains("Kamera açılamadı"),
-            "Windows kamera durumu: " + status.Text);
+        Console.WriteLine("Kamera: " + status.Text);
     }
+
+    [DllImport("user32.dll", ExactSpelling = true)]
+    private static extern IntPtr GetLastActivePopup(IntPtr window);
+
+    [DllImport("user32.dll", ExactSpelling = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool PostMessageW(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
 }
