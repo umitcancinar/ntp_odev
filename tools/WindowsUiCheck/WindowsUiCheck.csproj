@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AppTarget Condition="'$(AppTarget)' == ''">net10.0-windows</AppTarget>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(AppTarget)</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefineConstants Condition="'$(AppKey)' == 'SpeechApp'">$(DefineConstants);SPEECH</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(AppProject)' != ''">
+    <ProjectReference Include="$(AppProject)" />
+  </ItemGroup>
+</Project>

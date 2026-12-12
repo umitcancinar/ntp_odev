@@ -1,0 +1,90 @@
+name: Ödevlerin Windows doğrulaması
+
+on:
+  workflow_dispatch:
+    inputs:
+      proje:
+        description: "all, ImageClassifier, NotepadApp, FaceRecognition, ChatApp, KeyEventLogger, FlappyBird veya SpeechApp"
+        default: all
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: ${{ matrix.app }}
+    runs-on: windows-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: ImageClassifier
+            solution: YMH219-ImageClassifier.sln
+            project: YMH219-ImageClassifier.csproj
+            framework: net8.0-windows
+          - app: NotepadApp
+            solution: NotepadApp.sln
+          - app: FaceRecognition
+            solution: FaceRecognition.sln
+          - app: ChatApp
+            solution: ChatApp.sln
+          - app: KeyEventLogger
+            solution: KeyEventLogger.sln
+          - app: FlappyBird
+            solution: FlappyBird.sln
+          - app: SpeechApp
+            solution: YMH219-SpeechApp.sln
+    steps:
+      - uses: actions/checkout@v5
+        if: inputs.proje == 'all' || inputs.proje == matrix.app
+      - uses: actions/checkout@v5
+        if: inputs.proje == 'all' || inputs.proje == matrix.app
+        with:
+          repository: umitcancinar/YMH219-${{ matrix.app }}
+          path: checkout
+      - uses: actions/setup-dotnet@v5
+        if: inputs.proje == 'all' || inputs.proje == matrix.app
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: Çözümü derle ve mevcut testleri çalıştır
+        if: inputs.proje == 'all' || inputs.proje == matrix.app
+        working-directory: checkout
+        env:
+          APP: ${{ matrix.app }}
+          SOLUTION: ${{ matrix.solution }}
+        run: |
+          git rev-parse HEAD
+          dotnet build $env:SOLUTION -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($env:APP -ne 'ImageClassifier') {
+            dotnet run --project "tests/$env:APP.Tests" -c Release --no-build
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Windows Forms senaryosunu çalıştır
+        if: inputs.proje == 'all' || inputs.proje == matrix.app
+        env:
+          APP: ${{ matrix.app }}
+          APP_PROJECT: ${{ matrix.project }}
+          FRAMEWORK: ${{ matrix.framework || 'net10.0-windows' }}
+        run: |
+          $checkout = Join-Path $env:GITHUB_WORKSPACE checkout
+          $project = if ($env:APP_PROJECT) { $env:APP_PROJECT } else { "src/$env:APP/$env:APP.csproj" }
+          $appProject = Join-Path $checkout $project
+          $bin = Join-Path $checkout '.windows-ui-check'
+          $output = Join-Path $env:GITHUB_WORKSPACE 'windows-results'
+          $fixtures = Join-Path $env:GITHUB_WORKSPACE 'tools/WindowsUiCheck/Fixtures'
+          New-Item $output -ItemType Directory -Force | Out-Null
+          dotnet build tools/WindowsUiCheck/WindowsUiCheck.csproj -c Release -o $bin "-p:AppProject=$appProject" "-p:AppTarget=$env:FRAMEWORK" "-p:AppKey=$env:APP"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet "$bin/WindowsUiCheck.dll" $env:APP $checkout $output $fixtures | Tee-Object "$output/kontrol.txt"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v6
+        if: always() && (inputs.proje == 'all' || inputs.proje == matrix.app)
+        with:
+          name: windows-${{ matrix.app }}
+          path: windows-results/
+          if-no-files-found: warn
